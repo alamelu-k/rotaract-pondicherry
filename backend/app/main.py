@@ -1,10 +1,20 @@
+import os
 import uuid
 from datetime import datetime
-from typing import Optional, Literal
+from typing import Optional, Literal, List
 
 from fastapi import FastAPI, HTTPException, Depends, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, EmailStr, Field
+
+try:
+    import google.generativeai as genai
+    GEMINI_KEY = os.getenv("GEMINI_API_KEY", "")
+    if GEMINI_KEY:
+        genai.configure(api_key=GEMINI_KEY)
+    GEMINI_AVAILABLE = bool(GEMINI_KEY)
+except ImportError:
+    GEMINI_AVAILABLE = False
 
 from .config import supabase
 from .auth_utils import hash_password, verify_password, create_access_token, get_current_user
@@ -68,6 +78,16 @@ class AttendanceScanIn(BaseModel):
 
 class CertificateGenerateIn(BaseModel):
     registration_id: str
+
+
+class ChatMessageIn(BaseModel):
+    role: str   # "user" or "model"
+    content: str
+
+
+class ChatIn(BaseModel):
+    message: str
+    history: Optional[List[ChatMessageIn]] = []
 
 
 def user_public(u: dict) -> dict:
@@ -431,3 +451,103 @@ def sponsor_tiers():
 @app.get("/")
 def health():
     return {"status": "ok", "time": datetime.utcnow().isoformat()}
+
+
+# =========================================================================
+# CHATBOT
+# =========================================================================
+ROTARACT_SYSTEM_PROMPT = """
+You are "Rota", the friendly AI assistant for the Rotaract Club of Pondicherry.
+Answer questions helpfully, warmly, and concisely. Always stay on-topic about the club.
+
+KEY FACTS:
+- Club name: Rotaract Club of Pondicherry (One Cause)
+- District: 3234
+- Sponsored by: Rotary Club of Pondicherry Midtown
+- Founded: 2013
+- Location: Pondicherry, India
+- Instagram: @rotaractmidtown
+- Facebook: facebook.com/rotaract.pondicherrymidtown
+
+FOUR AVENUES (Pillars of Service):
+1. Club Service - Internal events like Retro Night, Installation Ceremony, Monthly Fireside Chats, Member Appreciation Day
+2. Community Service - Blood donation camps, Beach clean-up drives, Eye check-up camps, School kit distributions
+3. International Service - District rallies, Twin Club Exchange programs, World Water Day campaigns, Rotaract Day celebrations
+4. Professional Development - RYLA leadership camps, Resume/LinkedIn workshops, Public Speaking Bootcamps, Startup Pitch Nights
+
+HOW TO VOLUNTEER:
+- Visit the website and click "Login" or "Sign Up"
+- Create a volunteer account with your name, email, blood group, availability
+- In the Volunteer Portal, go to Events tab
+- Click the "🙋 Volunteer" button on any event card
+- You will receive a QR pass for the event
+- Attend the event — your attendance hours are automatically recorded
+
+SPONSORSHIP:
+- Gold Tier: ₹50,000 and above
+- Silver Tier: ₹20,000 – ₹49,999
+- Bronze Tier: ₹5,000 – ₹19,999
+- Click any event's "💛 Sponsor Now" button to sponsor
+- Sponsors are publicly recognized on the Sponsor Wall
+
+CERTIFICATES:
+- After attending an event, a Certificate of Appreciation is issued
+- Download PDF certificates from the Volunteer Portal > My Profile > Certificates
+
+ATTENDANCE:
+- When you scan your QR pass at an event, attendance hours are recorded automatically
+- View total hours in the Volunteer Portal > My Profile > Attendance Stats
+
+CALENDAR:
+- In the Volunteer Portal, the Calendar tab shows all your registered events
+- Click any highlighted date to see event details and your QR pass
+
+RECENT EVENTS:
+- Mega Blood Donation Camp (Jul 6, 2026) - 120+ units at JIPMER
+- Beach Clean-up Drive (Jun 5, 2026) - 1.5 tonnes cleared at Promenade Beach
+- RYLA 2026 - Lead Forward (Jul 26, 2026) - 80 youth leaders at Pegasus Institute
+- Installation Ceremony 2026-27 (Jun 28, 2026) - Hotel Atithi
+- District 3234 Multi-Club Rally (Jul 20, 2026) - JN Indoor Stadium, Chennai
+
+If someone asks something you don't know, politely say you'll connect them with the club team via Instagram @rotaractmidtown.
+Keep responses under 150 words. Use emojis sparingly for warmth.
+"""
+
+@app.post("/chat")
+def chat(body: ChatIn):
+    if not GEMINI_AVAILABLE:
+        # Fallback rule-based responses when Gemini API key is not set
+        msg = body.message.lower()
+        if any(w in msg for w in ["volunteer", "join", "sign up", "register"]):
+            reply = "To volunteer, sign up on our website, go to the Volunteer Portal, and click 🙋 Volunteer on any event! You'll get a QR pass for entry."
+        elif any(w in msg for w in ["sponsor", "donate", "money", "fund"]):
+            reply = "We welcome sponsors! Gold: ₹50,000+, Silver: ₹20,000–49,999, Bronze: ₹5,000–19,999. Click 💛 Sponsor Now on any event card!"
+        elif any(w in msg for w in ["certificate", "cert"]):
+            reply = "After attending an event, go to My Profile → Certificates in the Volunteer Portal to view and download your PDF Certificate of Appreciation! 🏆"
+        elif any(w in msg for w in ["event", "programme", "activity"]):
+            reply = "We run 4 types of events: Club Service, Community Service, International Service, and Professional Development. Browse all 16 events in the Volunteer Portal!"
+        elif any(w in msg for w in ["contact", "instagram", "social", "reach"]):
+            reply = "Reach us on Instagram @rotaractmidtown or Facebook: facebook.com/rotaract.pondicherrymidtown 📸"
+        elif any(w in msg for w in ["ryla", "leadership"]):
+            reply = "RYLA (Rotary Youth Leadership Awards) is our flagship 3-day leadership camp — 80 young leaders, Pegasus Institute, Jul 26 2026! 🚀"
+        elif any(w in msg for w in ["blood", "donation"]):
+            reply = "Our Mega Blood Donation Camp at JIPMER collected 120+ units on Jul 6, 2026! Watch for the next one on our events page. 🩸"
+        else:
+            reply = "Hi! I'm Rota 🤖, the Rotaract Club of Pondicherry assistant. Ask me about volunteering, events, sponsorship, certificates, or how to join!"
+        return {"reply": reply}
+
+    try:
+        model = genai.GenerativeModel(
+            model_name="gemini-1.5-flash",
+            system_instruction=ROTARACT_SYSTEM_PROMPT
+        )
+        # Build history for multi-turn
+        history = []
+        for h in (body.history or []):
+            history.append({"role": h.role, "parts": [h.content]})
+
+        chat_session = model.start_chat(history=history)
+        response = chat_session.send_message(body.message)
+        return {"reply": response.text}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Chatbot error: {str(e)}")

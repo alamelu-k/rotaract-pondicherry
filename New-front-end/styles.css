@@ -987,3 +987,280 @@ footer {
 @media (max-width: 500px) {
   .gallery-grid { grid-template-columns: 1fr; }
 }
+
+
+/* ============================================================
+   CHATBOT — "Rota" Floating Chat Assistant
+   ============================================================ */
+#rota-chatbot-root {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9999;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+/* Floating Bubble */
+.rota-bubble {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #d4a017, #fbbf24, #fde68a);
+  color: #0a1628;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 20px 12px 14px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(212,160,23,0.45), 0 2px 8px rgba(0,0,0,0.3);
+  transition: transform 0.25s cubic-bezier(0.23,1,0.32,1), box-shadow 0.25s ease;
+  position: relative;
+  white-space: nowrap;
+}
+.rota-bubble:hover {
+  transform: scale(1.07) translateY(-2px);
+  box-shadow: 0 10px 32px rgba(212,160,23,0.6);
+}
+.rota-bubble-icon { display: flex; align-items: center; }
+.rota-bubble-label { font-family: 'Outfit', sans-serif; }
+.rota-notif-dot {
+  display: none;
+  position: absolute;
+  top: 4px; right: 4px;
+  width: 10px; height: 10px;
+  background: #ef4444;
+  border-radius: 50%;
+  border: 2px solid #0a1628;
+  animation: rota-pulse 1.5s infinite;
+}
+@keyframes rota-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+}
+
+/* Chat Window */
+.rota-window {
+  width: 360px;
+  max-height: 520px;
+  background: rgba(12, 24, 52, 0.97);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(251,191,36,0.2);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.04);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(16px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.23,1,0.32,1);
+}
+.rota-window-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: all;
+}
+
+/* Header */
+.rota-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, rgba(20,58,107,0.8), rgba(37,99,235,0.4));
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.rota-header-left { display: flex; align-items: center; gap: 10px; }
+.rota-avatar {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, #d4a017, #fbbf24);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: 0 2px 8px rgba(212,160,23,0.4);
+}
+.rota-header-name {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #fff;
+}
+.rota-header-sub {
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.45);
+  margin-top: 1px;
+}
+.rota-close {
+  background: rgba(255,255,255,0.08);
+  border: none;
+  border-radius: 8px;
+  padding: 6px;
+  cursor: pointer;
+  color: rgba(255,255,255,0.55);
+  display: flex; align-items: center;
+  transition: background 0.2s, color 0.2s;
+}
+.rota-close:hover { background: rgba(255,255,255,0.16); color: #fff; }
+
+/* Messages area */
+.rota-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 14px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(251,191,36,0.2) transparent;
+}
+.rota-messages::-webkit-scrollbar { width: 4px; }
+.rota-messages::-webkit-scrollbar-thumb { background: rgba(251,191,36,0.2); border-radius: 4px; }
+
+/* Message rows */
+.rota-msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  max-width: 88%;
+  animation: none;
+}
+.rota-msg-in { animation: rota-msg-appear 0.28s ease forwards; }
+@keyframes rota-msg-appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.rota-msg-bot { align-self: flex-start; }
+.rota-msg-user { align-self: flex-end; flex-direction: row-reverse; }
+
+.rota-bot-avatar {
+  font-size: 1rem;
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  background: linear-gradient(135deg, #143a6b, #2563eb);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.rota-bubble-text {
+  padding: 9px 13px;
+  border-radius: 14px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  max-width: 100%;
+  word-break: break-word;
+}
+.rota-msg-bot .rota-bubble-text {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.88);
+  border-bottom-left-radius: 4px;
+}
+.rota-msg-user .rota-bubble-text {
+  background: linear-gradient(135deg, #b8860b, #d4a017, #fbbf24);
+  color: #0a1628;
+  font-weight: 600;
+  border-bottom-right-radius: 4px;
+}
+
+/* Typing indicator */
+.rota-typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  border-bottom-left-radius: 4px;
+}
+.rota-typing-indicator span {
+  width: 6px; height: 6px;
+  background: rgba(255,255,255,0.4);
+  border-radius: 50%;
+  animation: rota-bounce 1.2s infinite;
+}
+.rota-typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.rota-typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes rota-bounce {
+  0%, 80%, 100% { transform: scale(0.8); opacity: 0.4; }
+  40% { transform: scale(1.2); opacity: 1; }
+}
+
+/* Quick Chips */
+.rota-chips {
+  display: flex;
+  gap: 6px;
+  padding: 6px 14px 4px;
+  overflow-x: auto;
+  flex-shrink: 0;
+  scrollbar-width: none;
+}
+.rota-chips::-webkit-scrollbar { display: none; }
+.rota-chip {
+  background: rgba(212,160,23,0.1);
+  border: 1px solid rgba(212,160,23,0.25);
+  color: #fbbf24;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+.rota-chip:hover {
+  background: rgba(212,160,23,0.22);
+  border-color: rgba(212,160,23,0.5);
+}
+
+/* Input Row */
+.rota-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  background: rgba(255,255,255,0.03);
+}
+.rota-input {
+  flex: 1;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 9px 14px;
+  font-size: 0.82rem;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.rota-input::placeholder { color: rgba(255,255,255,0.3); }
+.rota-input:focus { border-color: rgba(251,191,36,0.4); }
+.rota-send {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #d4a017, #fbbf24);
+  border: none;
+  color: #0a1628;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.rota-send:hover {
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(212,160,23,0.4);
+}
+
+@media (max-width: 420px) {
+  #rota-chatbot-root { bottom: 16px; right: 16px; }
+  .rota-window { width: calc(100vw - 32px); max-height: 70vh; }
+  .rota-bubble-label { display: none; }
+  .rota-bubble { padding: 12px; border-radius: 50%; }
+}
+
