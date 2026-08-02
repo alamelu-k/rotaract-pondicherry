@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rotaract Club of Pondicherry – Together, We Build Communities That Thrive. Join our mission for service, fellowship, and leadership." />
+  <title>Rotaract Club of Pondicherry | One Cause</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="nav-brand">
+      <img src="images/rotaract-logo.png" alt="Rotaract Logo" />
+      <span>ONE CAUSE</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#communities">Communities</a></li>
+      <li><a href="#sponsors">Sponsors</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#events">Events</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="search-box">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" placeholder="Search..." id="search-input" />
+      </div>
+      <button class="btn-login" id="login-btn" onclick="window.location.href='login.html'">Login</button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <img src="images/hero-banner.png" alt="Rotaract Pondicherry Members" class="hero-image" />
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Together, We Build Communities That Thrive.</h1>
+      <p>The Rotaract Club of Pondicherry unites young changemakers to create lasting impact through service, leadership, and fellowship across our beautiful coastal city.</p>
+      <a href="#communities" class="btn-hero">
+        Explore Our Work
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <section class="stats-section">
+    <div class="stats-container fade-in">
+      <div class="stat-item">
+        <div class="stat-number" data-target="58">0</div>
+        <div class="stat-label">Active Members</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="1247">0</div>
+        <div class="stat-label">Volunteer Hours</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="34">0</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="12850" data-suffix="+">0</div>
+        <div class="stat-label">Lives Impacted</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COMMUNITIES / EVENTS ===== -->
+  <div class="section-header fade-in" id="communities" style="scroll-margin-top:80px">
+    <h2>Our Communities of Action</h2>
+    <p>Discover the four pillars that drive our mission forward — click any avenue to explore recent events and initiatives.</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <section class="communities-section">
+    <div class="communities-wrapper">
+      <div class="communities-list">
+
+        <!-- 1. Club Service -->
+        <div class="community-card fade-in" id="club-service">
+          <div class="community-header">
+            <div class="community-icon club">🤝</div>
+            <div class="community-info">
+              <h3>Club Service</h3>
+              <p>Strengthening the club through fellowship, member engagement &amp; internal management.</p>
+            </div>
+            <div class="community-toggle">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+            </div>
+          </div>
+          <div class="community-events" data-section="club-service">
+            <div class="events-render-target" id="events-club-service"></div>
+            <img src="images/club-service.png" alt="Club Service – Fellowship Event" class="community-image" />
+          </div>
+        </div>
+
+        <!-- 2. Community Service -->
+        <div class="community-card fade-in" id="community-service">
+          <div class="community-header">
+            <div class="community-icon community">❤️</div>
+            <div class="community-info">
+              <h3>Community Service</h3>
+              <p>Projects addressing local needs — health camps, clean-ups, education &amp; blood donation.</p>
+            </div>
+            <div class="community-toggle">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+            </div>
+          </div>
+          <div class="community-events" data-section="community-service">
+            <div class="events-render-target" id="events-community-service"></div>
+            <img src="images/community-service.png" alt="Community Service – Blood Donation Camp" class="community-image" />
+          </div>
+        </div>
+
+        <!-- 3. International Service -->
+        <div class="community-card fade-in" id="international-service">
+          <div class="community-header">
+            <div class="community-icon international">🌍</div>
+            <div class="community-info">
+              <h3>International Service</h3>
+              <p>Collaborations with clubs in other countries &amp; global humanitarian initiatives.</p>
+            </div>
+            <div class="community-toggle">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+            </div>
+          </div>
+          <div class="community-events" data-section="international-service">
+            <div class="events-render-target" id="events-international-service"></div>
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80" alt="International Service – Global Conference" class="community-image" />
+          </div>
+        </div>
+
+        <!-- 4. Professional Development -->
+        <div class="community-card fade-in" id="professional-development">
+          <div class="community-header">
+            <div class="community-icon professional">🚀</div>
+            <div class="community-info">
+              <h3>Professional Development</h3>
+              <p>Leadership training, networking workshops &amp; career development programmes.</p>
+            </div>
+            <div class="community-toggle">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+            </div>
+          </div>
+          <div class="community-events" data-section="professional-development">
+            <div class="events-render-target" id="events-professional-development"></div>
+            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&q=80" alt="Professional Development – Workshop Session" class="community-image" />
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SIDEBAR IMAGE -->
+      <div class="communities-sidebar fade-in">
+        <div class="sidebar-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=800&q=80" alt="Volunteers Working Together" />
+          <div class="sidebar-caption">
+            <h4>Making a Difference, Every Day</h4>
+            <p>From blood drives to global rallies, our Rotaractors pour their hearts into every project. Together, we've impacted over 12,000 lives across Pondicherry and beyond.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SPONSOR RECOGNITION ===== -->
+  <section class="sponsor-section" id="sponsors">
+
+    <!-- Section Header -->
+    <div class="section-header fade-in">
+      <h2>Sponsor Recognition</h2>
+      <p>Our heartfelt gratitude to every individual and organisation who believed in our mission and made our events possible.</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <!-- Why Sponsor CTA Strip -->
+    <div class="why-sponsor-strip fade-in">
+      <div class="why-sponsor-inner">
+        <div class="why-item">
+          <div class="why-icon">📢</div>
+          <div class="why-text">
+            <div class="why-title">Massive Visibility</div>
+            <div class="why-desc">Reach 10,000+ students, professionals & community members across Pondicherry.</div>
+          </div>
+        </div>
+        <div class="why-divider"></div>
+        <div class="why-item">
+          <div class="why-icon">🏷️</div>
+          <div class="why-text">
+            <div class="why-title">Brand on All Collateral</div>
+            <div class="why-desc">Your logo on banners, certificates, digital posts, and event backdrops.</div>
+          </div>
+        </div>
+        <div class="why-divider"></div>
+        <div class="why-item">
+          <div class="why-icon">📜</div>
+          <div class="why-text">
+            <div class="why-title">80G Tax Exemption</div>
+            <div class="why-desc">All contributions are eligible for tax deductions under Section 80G of the Income Tax Act.</div>
+          </div>
+        </div>
+        <div class="why-divider"></div>
+        <div class="why-item">
+          <div class="why-icon">🤝</div>
+          <div class="why-text">
+            <div class="why-title">CSR Compliance</div>
+            <div class="why-desc">Support counts toward your company's Corporate Social Responsibility mandate.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hall of Champions (Digital Badge / Leaderboard) -->
+    <div class="hoc-wrapper fade-in">
+      <div class="hoc-header">
+        <span class="hoc-crown">👑</span>
+        <h3 class="hoc-title">Hall of Champions</h3>
+        <p class="hoc-sub">Top sponsors ranked by total contribution</p>
+      </div>
+      <div class="hoc-leaderboard">
+
+        <div class="hoc-card hoc-rank-1">
+          <div class="hoc-rank-badge">🥇 #1</div>
+          <div class="hoc-avatar" style="background: linear-gradient(135deg,#b8860b,#fbbf24);">IF</div>
+          <div class="hoc-info">
+            <div class="hoc-name">Infosys Foundation</div>
+            <div class="hoc-meta">District 3234 Multi-Club Rally</div>
+          </div>
+          <div class="hoc-amount-col">
+            <div class="hoc-amount">₹1,20,000</div>
+            <div class="hoc-events-count">2 Events</div>
+          </div>
+          <div class="hoc-badge-tag gold-tag">🏆 Top Champion</div>
+        </div>
+
+        <div class="hoc-card hoc-rank-2">
+          <div class="hoc-rank-badge">🥈 #2</div>
+          <div class="hoc-avatar" style="background: linear-gradient(135deg,#1e3a8a,#3b82f6);">TM</div>
+          <div class="hoc-info">
+            <div class="hoc-name">Tech Mahindra CSR</div>
+            <div class="hoc-meta">RYLA 2026 — Lead Forward</div>
+          </div>
+          <div class="hoc-amount-col">
+            <div class="hoc-amount">₹85,000</div>
+            <div class="hoc-events-count">1 Event</div>
+          </div>
+          <div class="hoc-badge-tag silver-tag">🌟 Platinum Patron</div>
+        </div>
+
+        <div class="hoc-card hoc-rank-3">
+          <div class="hoc-rank-badge">🥉 #3</div>
+          <div class="hoc-avatar" style="background: linear-gradient(135deg,#065f46,#10b981);">AN</div>
+          <div class="hoc-info">
+            <div class="hoc-name">Angel Network South India</div>
+            <div class="hoc-meta">Startup Pitch Night</div>
+          </div>
+          <div class="hoc-amount-col">
+            <div class="hoc-amount">₹75,000</div>
+            <div class="hoc-events-count">1 Event</div>
+          </div>
+          <div class="hoc-badge-tag bronze-tag">💎 Diamond Donor</div>
+        </div>
+
+        <div class="hoc-card">
+          <div class="hoc-rank-badge">4️⃣ #4</div>
+          <div class="hoc-avatar" style="background: linear-gradient(135deg,#7c3aed,#a78bfa);">EI</div>
+          <div class="hoc-info">
+            <div class="hoc-name">Eco India Foundation</div>
+            <div class="hoc-meta">World Water Day Campaign</div>
+          </div>
+          <div class="hoc-amount-col">
+            <div class="hoc-amount">₹55,000</div>
+            <div class="hoc-events-count">1 Event</div>
+          </div>
+          <div class="hoc-badge-tag neutral-tag">🌱 Green Champion</div>
+        </div>
+
+        <div class="hoc-card">
+          <div class="hoc-rank-badge">5️⃣ #5</div>
+          <div class="hoc-avatar" style="background: linear-gradient(135deg,#be185d,#f472b6);">RK</div>
+          <div class="hoc-info">
+            <div class="hoc-name">Rtn. Krishnaswamy</div>
+            <div class="hoc-meta">District Rally + Retro Night</div>
+          </div>
+          <div class="hoc-amount-col">
+            <div class="hoc-amount">₹48,000</div>
+            <div class="hoc-events-count">2 Events</div>
+          </div>
+          <div class="hoc-badge-tag neutral-tag">❤️ Community Hero</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Gold / Silver / Bronze Tiers -->
+    <div class="tiers-wrapper">
+
+      <!-- GOLD -->
+      <div class="tier-column fade-in">
+        <div class="tier-header tier-gold">
+          <div class="tier-medal">🥇</div>
+          <div class="tier-label">Gold Sponsors</div>
+          <div class="tier-threshold">₹50,000 & above</div>
+        </div>
+        <div class="tier-cards">
+          <div class="sponsor-tile gold-tile">
+            <div class="st-avatar" style="background:linear-gradient(135deg,#b8860b,#fbbf24)">IF</div>
+            <div class="st-body">
+              <div class="st-name">Infosys Foundation</div>
+              <div class="st-event">District 3234 Multi-Club Rally</div>
+              <div class="st-amount gold-amt">₹1,20,000</div>
+            </div>
+            <div class="st-medal">🥇</div>
+          </div>
+          <div class="sponsor-tile gold-tile">
+            <div class="st-avatar" style="background:linear-gradient(135deg,#1e3a8a,#3b82f6)">TM</div>
+            <div class="st-body">
+              <div class="st-name">Tech Mahindra CSR</div>
+              <div class="st-event">RYLA 2026 — Lead Forward</div>
+              <div class="st-amount gold-amt">₹85,000</div>
+            </div>
+            <div class="st-medal">🥇</div>
+          </div>
+          <div class="sponsor-tile gold-tile">
+            <div class="st-avatar" style="background:linear-gradient(135deg,#065f46,#10b981)">AN</div>
+            <div class="st-body">
+              <div class="st-name">Angel Network South India</div>
+              <div class="st-event">Startup Pitch Night</div>
+              <div class="st-amount gold-amt">₹75,000</div>
+            </div>
+            <div class="st-medal">🥇</div>
+          </div>
+          <div class="sponsor-tile gold-tile">
+            <div class="st-avatar" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">EI</div>
+            <div class="st-body">
+              <div class="st-name">Eco India Foundation</div>
+              <div class="st-event">World Water Day Campaign</div>
+              <div class="st-amount gold-amt">₹55,000</div>
+            </div>
+            <div class="st-medal">🥇</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SILVER -->
+      <div class="tier-column fade-in">
+        <div class="tier-header tier-silver">
+          <div class="tier-medal">🥈</div>
+          <div class="tier-label">Silver Sponsors</div>
+          <div class="tier-threshold">₹20,000 – ₹49,999</div>
+        </div>
+        <div class="tier-cards">
+          <div class="sponsor-tile silver-tile">
+            <div class="st-avatar" style="background:linear-gradient(135deg,#be185d,#f472b6)">RK</div>
+            <div class="st-body">
+              <div class="st-name">Rtn. Krishnaswamy</div>
+              <div class="st-event">District Rally + Retro Night</div>
+              <div class="st-amount silver-amt">₹48,000</div>
+            </div>
+            <div class="st-medal">🥈</div>
+          </div>
+          <div class="sponsor-tile silver-tile">
+            <div class="st-avatar" style="background:linear-gradient(135deg,#0369a1,#38bdf8)">TM</div>
+            <div class="st-body">
+              <div class="st-name">Toastmasters Pondicherry</div>
+              <div class="st-event">Public Speaking Bootcamp</div>
+              <div class="st-amount silver-amt">₹35,000</div>
+            </div>
+            <div class="st-medal">🥈</div>
+          </div>
+          <div class="sponsor-tile silver-tile">
+            <div class="st-avatar" style="background:linear-gradient(135deg,#92400e,#f59e0b)">DS</div>
+            <div class="st-body">
+              <div class="st-name">Dr. Suresh M.</div>
+              <div class="st-event">Free Eye Check-up Camp</div>
+              <div class="st-amount silver-amt">₹30,000</div>
+            </div>
+            <div class="st-medal">🥈</div>
+          </div>
+          <div class="sponsor-tile silver-tile">
+            <div class="st-avatar" style="background:linear-gradient(135deg,#1e40af,#60a5fa)">RA</div>
+            <div class="st-body">
+              <div class="st-name">Rtn. Anand G.</div>
+              <div class="st-event">RYLA 2026 — Lead Forward</div>
+              <div class="st-amount silver-amt">₹25,000</div>
+            </div>
+            <div class="st-medal">🥈</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BRONZE -->
+      <div class="tier-column fade-in">
+        <div class="tier-header tier-bronze">
+          <div class="tier-medal">🥉</div>
+          <div class="tier-label">Bronze Sponsors</div>
+          <div class="tier-threshold">₹5,000 – ₹19,999</div>
+        </div>
+        <div class="tier-cards">
+          <div class="sponsor-tile bronze-tile">
+            <div class="st-avatar" style="background:linear-gradient(135deg,#374151,#6b7280)">SV</div>
+            <div class="st-body">
+              <div class="st-name">Sundar V.</div>
+              <div class="st-event">Installation Ceremony</div>
+              <div class="st-amount bronze-amt">₹18,000</div>
+            </div>
+            <div class="st-medal">🥉</div>
+          </div>
+          <div class="sponsor-tile bronze-tile">
+            <div class="st-avatar" style="background:linear-gradient(135deg,#78350f,#d97706)">VR</div>
+            <div class="st-body">
+              <div class="st-name">Venkat R.</div>
+              <div class="st-event">Mega Blood Donation Camp</div>
+              <div class="st-amount bronze-amt">₹12,000</div>
+            </div>
+            <div class="st-medal">🥉</div>
+          </div>
+          <div class="sponsor-tile bronze-tile">
+            <div class="st-avatar" style="background:linear-gradient(135deg,#4c1d95,#8b5cf6)">MS</div>
+            <div class="st-body">
+              <div class="st-name">Meera S.</div>
+              <div class="st-event">Retro Night Fellowship</div>
+              <div class="st-amount bronze-amt">₹10,000</div>
+            </div>
+            <div class="st-medal">🥉</div>
+          </div>
+          <div class="sponsor-tile bronze-tile">
+            <div class="st-avatar" style="background:linear-gradient(135deg,#064e3b,#34d399)">RK</div>
+            <div class="st-body">
+              <div class="st-name">Ravi K.</div>
+              <div class="st-event">Beach Clean-up Drive</div>
+              <div class="st-amount bronze-amt">₹7,500</div>
+            </div>
+            <div class="st-medal">🥉</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end tiers-wrapper -->
+
+    <!-- Become a Sponsor CTA -->
+    <div class="sponsor-cta-wrap fade-in">
+      <div class="sponsor-cta-box">
+        <div class="sponsor-cta-left">
+          <div class="sponsor-cta-icon">💛</div>
+          <div>
+            <h3 class="sponsor-cta-title">Want to be on this wall?</h3>
+            <p class="sponsor-cta-desc">Join our growing family of changemakers. Sponsor an event today and earn your place in the Rotaract Pondicherry Hall of Champions.</p>
+          </div>
+        </div>
+        <a href="#communities" class="sponsor-cta-btn">Sponsor an Event →</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== GALLERY SECTION ===== -->
+  <section id="gallery" class="gallery-section">
+    <div class="section-header fade-in">
+      <span class="section-tag gallery-tag">🖼️ Photo Showcase</span>
+      <h2 class="section-title">Impact in Action — Our Gallery</h2>
+      <p class="section-subtitle">Glimpses of our volunteers creating change, spreading smiles, and leading fellowship drives across Pondicherry. Hover over a photo to learn more.</p>
+    </div>
+
+    <div class="gallery-grid">
+
+      <!-- Card 1: Blood Donation -->
+      <div class="gallery-card fade-in">
+        <img src="images/blood_donation_camp.png" alt="Mega Blood Donation Camp" class="gallery-img" />
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-inner">
+            <div class="gallery-overlay-tag">❤️ Community Service</div>
+            <div class="gallery-overlay-title">Mega Blood Donation Camp</div>
+            <div class="gallery-overlay-sub">Jul 6, 2026 · JIPMER Campus, Pondicherry</div>
+            <p class="gallery-overlay-desc">120+ units of blood collected in partnership with Pondicherry AIDS Control Society. Over 200 student volunteers rallied to make this the largest blood drive in Rotaract District 3234 history.</p>
+            <div class="gallery-overlay-stat">🫀 120+ Units &nbsp;·&nbsp; 👥 40 Volunteers</div>
+          </div>
+        </div>
+        <div class="gallery-card-title">
+          <span>Mega Blood Donation Camp</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Beach Clean-up -->
+      <div class="gallery-card fade-in">
+        <img src="images/beach_cleanup_drive.png" alt="Promenade Beach Clean-up Drive" class="gallery-img" />
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-inner">
+            <div class="gallery-overlay-tag">🌍 Community Service</div>
+            <div class="gallery-overlay-title">Promenade Beach Clean-up</div>
+            <div class="gallery-overlay-sub">Jun 5, 2026 · Promenade Beach, Pondicherry</div>
+            <p class="gallery-overlay-desc">200+ Rotaractors cleared 1.5 tonnes of plastic waste on World Environment Day, keeping Pondicherry's iconic beachfront pristine and raising awareness on coastal conservation.</p>
+            <div class="gallery-overlay-stat">🗑️ 1.5 Tonnes Cleared &nbsp;·&nbsp; 👥 80 Volunteers</div>
+          </div>
+        </div>
+        <div class="gallery-card-title">
+          <span>Promenade Beach Clean-up</span>
+        </div>
+      </div>
+
+      <!-- Card 3: RYLA -->
+      <div class="gallery-card fade-in">
+        <img src="images/ryla_leadership_camp.png" alt="RYLA Leadership Camp 2026" class="gallery-img" />
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-inner">
+            <div class="gallery-overlay-tag">💡 Professional Development</div>
+            <div class="gallery-overlay-title">RYLA 2026 — Lead Forward</div>
+            <div class="gallery-overlay-sub">Jul 26, 2026 · Pegasus Institute, Pondicherry</div>
+            <p class="gallery-overlay-desc">An intensive 3-day Rotary Youth Leadership Awards camp bringing together 80 emerging leaders. Sessions covered public speaking, ethical decision-making, team dynamics and personal branding.</p>
+            <div class="gallery-overlay-stat">🏆 80 Participants &nbsp;·&nbsp; 3 Days</div>
+          </div>
+        </div>
+        <div class="gallery-card-title">
+          <span>RYLA Leadership Camp 2026</span>
+        </div>
+      </div>
+
+      <!-- Card 4: Installation -->
+      <div class="gallery-card fade-in">
+        <img src="images/installation_ceremony.png" alt="Installation Ceremony 2026-27" class="gallery-img" />
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-inner">
+            <div class="gallery-overlay-tag">⚙️ Club Service</div>
+            <div class="gallery-overlay-title">Installation Ceremony 2026–27</div>
+            <div class="gallery-overlay-sub">Jun 28, 2026 · Hotel Atithi, Pondicherry</div>
+            <p class="gallery-overlay-desc">The new board of Rotaract Club of Pondicherry was formally inducted with a collar exchange ceremony presided over by Rotary Club President and District 3234 Governor. A night of celebration and new beginnings.</p>
+            <div class="gallery-overlay-stat">👑 New Board &nbsp;·&nbsp; 👥 30 Volunteers</div>
+          </div>
+        </div>
+        <div class="gallery-card-title">
+          <span>Installation Ceremony 2026–27</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-brand" style="margin-bottom:0.5rem">
+          <img src="images/rotaract-logo.png" alt="Logo" style="height:36px;border-radius:50%" />
+          <span style="font-family:'Outfit';font-weight:800;font-size:1.1rem;background:linear-gradient(135deg,#fbbf24,#fcd34d);-webkit-background-clip:text;-webkit-text-fill-color:transparent">ONE CAUSE</span>
+        </a>
+        <p>Rotaract Club of Pondicherry — empowering youth to lead, serve, and inspire since 2013. Sponsored by the Rotary Club of Pondicherry Midtown.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#communities">Communities</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#communities">Events</a>
+      </div>
+      <div class="footer-col">
+        <h4>Avenues</h4>
+        <a href="#club-service">Club Service</a>
+        <a href="#community-service">Community Service</a>
+        <a href="#international-service">International Service</a>
+        <a href="#professional-development">Professional Development</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="https://www.instagram.com/rotaractmidtown/" target="_blank" rel="noopener">📸 Instagram</a>
+        <a href="https://www.facebook.com/rotaract.pondicherrymidtown/" target="_blank" rel="noopener">📘 Facebook</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Rotaract Club of Pondicherry. All rights reserved. | District 3234
+    </div>
+  </footer>
+
+  <!-- ===== SPONSOR CHOICE MODAL ===== -->
+  <div class="modal-overlay" id="sponsor-choice-modal" role="dialog" aria-modal="true">
+    <div class="modal-box choice-box">
+      <button class="modal-close" id="close-choice-modal" aria-label="Close">✕</button>
+      <div class="choice-header">
+        <div class="choice-icon">💛</div>
+        <h3>How would you like to sponsor?</h3>
+        <p id="choice-event-name" class="choice-event-name"></p>
+      </div>
+      <div class="choice-cards">
+        <button class="choice-card" id="btn-sponsor-private">
+          <div class="choice-card-icon">🔒</div>
+          <div class="choice-card-label">Sponsor Privately</div>
+          <div class="choice-card-desc">Your name stays anonymous. Only the amount is recorded.</div>
+        </button>
+        <button class="choice-card" id="btn-sponsor-public">
+          <div class="choice-card-icon">🌟</div>
+          <div class="choice-card-label">Sponsor Publicly</div>
+          <div class="choice-card-desc">Your name will be celebrated on the event page.</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAYMENT MODAL ===== -->
+  <div class="modal-overlay" id="payment-modal" role="dialog" aria-modal="true">
+    <div class="modal-box payment-box">
+      <div class="rzp-header">
+        <div class="rzp-brand">
+          <span class="rzp-logo">⚡</span>
+          <span>Razorpay <span style="opacity:0.5;font-size:0.7rem">secure checkout</span></span>
+        </div>
+        <button class="modal-close rzp-close" id="close-payment-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="rzp-body">
+        <div class="rzp-event-info">
+          <div class="rzp-event-icon">🎗️</div>
+          <div>
+            <div class="rzp-event-title" id="pay-event-name"></div>
+            <div class="rzp-event-sub">Rotaract Club of Pondicherry</div>
+          </div>
+        </div>
+        <div class="rzp-tabs">
+          <button class="rzp-tab active" id="tab-upi">UPI</button>
+          <button class="rzp-tab" id="tab-card">Card</button>
+          <button class="rzp-tab" id="tab-nb">Net Banking</button>
+        </div>
+        <div class="rzp-form">
+          <div class="rzp-field" id="field-name-wrap">
+            <label class="rzp-label">Your Name <span style="color:#fbbf24">*</span></label>
+            <input class="rzp-input" id="pay-name" type="text" placeholder="e.g. Arjun Mehra" maxlength="60" />
+          </div>
+          <div class="rzp-field">
+            <label class="rzp-label">Sponsorship Amount (₹)</label>
+            <div class="rzp-amount-wrap">
+              <span class="rzp-currency">₹</span>
+              <input class="rzp-input rzp-amount-input" id="pay-amount" type="number" min="100" placeholder="5000" />
+            </div>
+          </div>
+          <div class="rzp-field" id="upi-field">
+            <label class="rzp-label">UPI ID</label>
+            <input class="rzp-input" id="pay-upi" type="text" placeholder="yourname@upi" />
+          </div>
+          <div class="rzp-goal-preview">
+            <span class="rzp-goal-label">Sponsorship Goal:</span>
+            <span class="rzp-goal-value" id="pay-goal-text"></span>
+          </div>
+          <button class="rzp-pay-btn" id="rzp-pay-now">Pay Now 🔒</button>
+          <p class="rzp-secure-note">🔐 100% Secure &amp; Encrypted Payment</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SUCCESS OVERLAY ===== -->
+  <div class="modal-overlay" id="success-overlay">
+    <div class="modal-box success-box">
+      <div class="success-confetti" id="confetti-container"></div>
+      <div class="success-icon">🎉</div>
+      <h3 class="success-title">Thank You!</h3>
+      <p class="success-msg" id="success-msg"></p>
+      <div class="success-sponsor-badge" id="success-badge"></div>
+      <button class="success-btn" id="success-close">Back to Events</button>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+

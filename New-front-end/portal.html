@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volunteer Portal | Rotaract Pondicherry</title>
+  <link rel="stylesheet" href="portal.css" />
+</head>
+<body>
+
+  <!-- TOP NAV -->
+  <nav class="portal-topnav">
+    <div class="tnav-brand">
+      <img src="images/rotaract-logo.png" alt="Logo" />
+      <div>
+        <div class="tnav-brand-name">ONE CAUSE</div>
+      </div>
+      <span class="tnav-brand-tag">/ Volunteer Portal</span>
+    </div>
+    <div class="tnav-right">
+      <div class="tnav-user">
+        <div class="tnav-avatar" id="nav-avatar"></div>
+        <span class="tnav-username" id="nav-username"></span>
+      </div>
+      <button class="btn-logout" id="logout-btn">Logout</button>
+    </div>
+  </nav>
+
+  <div class="portal-layout">
+    <!-- SIDEBAR -->
+    <aside class="portal-sidebar">
+      <div class="sidebar-profile">
+        <div class="profile-avatar-big" id="sidebar-avatar"></div>
+        <div class="profile-name" id="sidebar-name"></div>
+        <div class="profile-email" id="sidebar-email"></div>
+        <div class="profile-chips" id="sidebar-chips"></div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-label">Menu</div>
+        <a class="sidebar-nav-item active" id="nav-events" href="#" onclick="switchView('events'); return false;">
+          <span class="nav-icon"></span> Events
+        </a>
+        <a class="sidebar-nav-item" id="nav-calendar" href="#" onclick="switchView('calendar'); return false;">
+          <span class="nav-icon"></span> My Calendar
+          <span class="cal-reg-count" id="sidebar-cal-count"></span>
+        </a>
+        <a class="sidebar-nav-item" id="nav-profile" href="#" onclick="switchView('profile'); return false;">
+          <span class="nav-icon"></span> My Profile
+        </a>
+        <a class="sidebar-nav-item" href="index.html#sponsors">
+          <span class="nav-icon"></span> Sponsor Recognition
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="index.html">← Back to main site</a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="portal-main">
+
+      <!-- Welcome banner -->
+      <div class="welcome-banner">
+        <div class="welcome-text">
+          <h2 id="welcome-msg">Welcome, Volunteer! </h2>
+          <p id="welcome-sub">Browse all events below, register to volunteer, or support a cause as a sponsor.</p>
+        </div>
+        <div class="welcome-emoji" id="welcome-emoji"></div>
+      </div>
+
+      <!-- ===== EVENTS VIEW ===== -->
+      <div id="events-view">
+        <div class="filter-bar" id="filter-bar">
+          <button class="filter-chip active" data-filter="all"> All Events</button>
+          <button class="filter-chip" data-filter="club-service"> Club Service</button>
+          <button class="filter-chip" data-filter="community-service">❤️ Community Service</button>
+          <button class="filter-chip" data-filter="international-service"> International Service</button>
+          <button class="filter-chip" data-filter="professional-development"> Professional Dev</button>
+        </div>
+        <div class="events-section-title">
+          <span>Events</span>
+          <span class="events-count-badge" id="events-count-badge">16 Events</span>
+        </div>
+        <div class="events-grid-portal" id="portal-events-grid"></div>
+      </div>
+
+      <!-- ===== CALENDAR VIEW ===== -->
+      <div id="calendar-view" style="display:none">
+
+        <!-- Calendar header & nav -->
+        <div class="cal-top-bar">
+          <div class="cal-nav">
+            <button class="cal-arrow" id="cal-prev">&#8592;</button>
+            <div class="cal-month-label" id="cal-month-label">August 2026</div>
+            <button class="cal-arrow" id="cal-next">&#8594;</button>
+          </div>
+          <div class="cal-legend">
+            <span class="cal-legend-item">
+              <span class="cal-legend-dot today-dot"></span> Today
+            </span>
+            <span class="cal-legend-item">
+              <span class="cal-legend-dot event-dot"></span> Event Registered
+            </span>
+          </div>
+        </div>
+
+        <!-- Calendar summary strip -->
+        <div class="cal-summary" id="cal-summary"></div>
+
+        <!-- Calendar grid -->
+        <div class="cal-grid-wrapper">
+          <div class="cal-weekdays">
+            <div class="cal-wday">Sun</div>
+            <div class="cal-wday">Mon</div>
+            <div class="cal-wday">Tue</div>
+            <div class="cal-wday">Wed</div>
+            <div class="cal-wday">Thu</div>
+            <div class="cal-wday">Fri</div>
+            <div class="cal-wday">Sat</div>
+          </div>
+          <div class="cal-days" id="cal-days"></div>
+        </div>
+
+        <!-- Event detail panel (appears on click) -->
+        <div class="cal-detail-panel" id="cal-detail-panel" style="display:none">
+          <div class="cal-detail-header">
+            <span class="cal-detail-date" id="cal-detail-date"></span>
+            <button class="cal-detail-close" id="cal-detail-close">✕</button>
+          </div>
+          <div class="cal-detail-events" id="cal-detail-events"></div>
+        </div>
+
+      </div>
+
+      <!-- ===== PROFILE VIEW ===== -->
+      <div id="profile-view" style="display:none">
+
+        <!-- SECTION 1: Events Registered -->
+        <div class="profile-section">
+          <div class="profile-sec-header">
+            
+            <div>
+              <div class="profile-sec-title">Events Registered</div>
+              <div class="profile-sec-sub" id="prof-events-sub">Your registered events &amp; QR entry passes</div>
+            </div>
+          </div>
+          <div id="profile-events-list"></div>
+        </div>
+
+        <!-- SECTION 2: Attendance -->
+        <div class="profile-section">
+          <div class="profile-sec-header">
+            
+            <div>
+              <div class="profile-sec-title">Attendance</div>
+              <div class="profile-sec-sub">Your volunteering track record</div>
+            </div>
+          </div>
+          <div class="att-stats-grid" id="att-stats-grid"></div>
+          <div class="att-rate-wrap" id="att-rate-wrap"></div>
+          <div class="roles-list" id="roles-list"></div>
+        </div>
+
+        <!-- SECTION 3: Certificates -->
+        <div class="profile-section">
+          <div class="profile-sec-header">
+            
+            <div>
+              <div class="profile-sec-title">Certificates</div>
+              <div class="profile-sec-sub">Certificates of appreciation for attended events</div>
+            </div>
+          </div>
+          <div id="cert-list"></div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- VOLUNTEER CONFIRMATION MODAL -->
+  <div class="vcm-overlay" id="vcm-overlay">
+    <div class="vcm-card">
+      <div class="vcm-header">
+        <div class="vcm-icon"></div>
+        <div class="vcm-title">You're Registered!</div>
+        <div class="vcm-sub">Your spot has been confirmed. See you there!</div>
+      </div>
+      <div class="vcm-body">
+        <div class="vcm-reg-card">
+          <div class="vcm-reg-row">
+            <span class="vcm-reg-label">Event</span>
+            <span class="vcm-reg-value" id="vcm-event-name"></span>
+          </div>
+          <div class="vcm-reg-row">
+            <span class="vcm-reg-label">Volunteer</span>
+            <span class="vcm-reg-value" id="vcm-vol-name"></span>
+          </div>
+          <div class="vcm-reg-row">
+            <span class="vcm-reg-label">Location</span>
+            <span class="vcm-reg-value" id="vcm-location"></span>
+          </div>
+          <div class="vcm-reg-row">
+            <span class="vcm-reg-label">Date</span>
+            <span class="vcm-reg-value" id="vcm-date"></span>
+          </div>
+          <div class="vcm-reg-row">
+            <span class="vcm-reg-label">Blood Group</span>
+            <span class="vcm-reg-value" id="vcm-blood"></span>
+          </div>
+          <div class="vcm-reg-row">
+            <span class="vcm-reg-label">Registration ID</span>
+            <span class="vcm-reg-id" id="vcm-reg-id"></span>
+          </div>
+        </div>
+        <!-- Calendar saved tag -->
+        <div class="vcm-cal-tag" id="vcm-cal-tag">
+          <span class="vcm-cal-icon"></span>
+          <div>
+            <div class="vcm-cal-title">Added to Your Calendar</div>
+            <div class="vcm-cal-sub" id="vcm-cal-sub">Event date saved to My Calendar</div>
+          </div>
+        </div>
+        <div class="vcm-notice">
+           A confirmation will be sent to your registered email. Please arrive 15 minutes before the event starts. Carry a valid ID.
+        </div>
+        <button class="vcm-close-btn" id="vcm-close">✅ Got it! Back to Events</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR CODE MODAL -->
+  <div class="qr-overlay" id="qr-overlay">
+    <div class="qr-modal-box">
+      <button class="qr-close" id="qr-close">&#10005;</button>
+      <div class="qr-modal-header">
+        <div class="qr-org">Rotaract Club of Pondicherry</div>
+        <div class="qr-event-label" id="qr-event-label"></div>
+      </div>
+      <div class="qr-code-wrap" id="qr-code-wrap"></div>
+      <div class="qr-details">
+        <div class="qr-detail-row"><span style="color:#fbbf24;font-weight:700;font-size:0.75rem;">Name</span><span id="qr-vol"></span></div>
+        <div class="qr-detail-row"><span style="color:#fbbf24;font-weight:700;font-size:0.75rem;">Loc</span><span id="qr-loc"></span></div>
+        <div class="qr-detail-row"><span style="color:#fbbf24;font-weight:700;font-size:0.75rem;">Date</span><span id="qr-dt"></span></div>
+        <div class="qr-detail-row"><span style="color:#fbbf24;font-weight:700;font-size:0.75rem;">ID</span><span id="qr-rid"></span></div>
+      </div>
+      <div class="qr-scan-note">Present this QR at the event entrance</div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATE MODAL -->
+  <div class="cert-overlay" id="cert-overlay">
+    <div class="cert-modal-inner">
+      <div class="cert-modal-topbar">
+        <span class="cert-modal-title">Certificate of Appreciation</span>
+        <div style="display:flex;gap:0.8rem;align-items:center">
+          <button class="cert-print-btn" onclick="window.print()">️ Print / Download</button>
+          <button class="cert-close-btn" id="cert-close">&#10005; Close</button>
+        </div>
+      </div>
+      <div id="cert-paper"></div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="portal.js"></script>
+</body>
+</html>

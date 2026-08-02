@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volunteer Login | Rotaract Pondicherry</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+<div class="login-wrapper">
+
+  <!-- LEFT PANEL -->
+  <div class="login-left">
+    <div class="left-brand">
+      <img src="images/rotaract-logo.png" alt="Logo" style="height:40px;border-radius:50%;" />
+      <div>
+        <div class="left-brand-name">ONE CAUSE</div>
+        <div class="left-brand-sub">Rotaract Club of Pondicherry</div>
+      </div>
+    </div>
+    <div class="left-hero">
+      <div class="left-hero-icon">🙌</div>
+      <h1>Join the Movement. Volunteer. Inspire.</h1>
+      <p>Every great change starts with a single volunteer. Create your account and be part of Pondicherry's most passionate community of young changemakers.</p>
+      <div class="left-demo-hint" style="margin-top:1.5rem">
+        <strong>🔑 Demo Account</strong><br />
+        Email: <strong>priya@gmail.com</strong> &nbsp;|&nbsp; Password: <strong>demo123</strong>
+      </div>
+    </div>
+    <div class="left-stats">
+      <div class="left-stat">
+        <div class="left-stat-num">58+</div>
+        <div class="left-stat-label">Active Volunteers</div>
+      </div>
+      <div class="left-stat">
+        <div class="left-stat-num">16</div>
+        <div class="left-stat-label">Live Events</div>
+      </div>
+      <div class="left-stat">
+        <div class="left-stat-num">12K+</div>
+        <div class="left-stat-label">Lives Impacted</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="login-right">
+    <div class="auth-card">
+
+      <!-- LOGIN FORM -->
+      <div id="login-panel">
+        <div class="auth-card-title">Welcome Back 👋</div>
+        <div class="auth-card-sub">Sign in to access your volunteer dashboard</div>
+        <div class="auth-msg" id="login-msg"></div>
+        <form class="auth-form" id="login-form" autocomplete="off" novalidate>
+          <div class="form-group">
+            <label class="form-label">Gmail Address</label>
+            <input class="form-input" id="login-email" type="email" placeholder="yourname@gmail.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input class="form-input" id="login-password" type="password" placeholder="Enter your password" required />
+          </div>
+          <button class="btn-auth" type="submit" id="login-btn-submit">Sign In →</button>
+        </form>
+        <div class="auth-toggle">
+          Don't have an account?
+          <button class="auth-toggle-link" id="go-signup">Create Account</button>
+        </div>
+        <div class="auth-toggle" style="margin-top:0.5rem">
+          <a href="index.html" style="color:#6b7280;font-size:0.78rem;text-decoration:none;">← Back to main site</a>
+        </div>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div id="signup-panel" style="display:none">
+        <div class="auth-card-title">Create Account 🌟</div>
+        <div class="auth-card-sub">Join the Rotaract volunteer family</div>
+        <div class="auth-msg" id="signup-msg"></div>
+        <form class="auth-form" id="signup-form" autocomplete="off" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name *</label>
+              <input class="form-input" id="su-name" type="text" placeholder="e.g. Priya Sharma" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Age *</label>
+              <input class="form-input" id="su-age" type="number" min="12" max="80" placeholder="22" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Gmail Address *</label>
+            <input class="form-input" id="su-email" type="email" placeholder="yourname@gmail.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password *</label>
+            <input class="form-input" id="su-password" type="password" placeholder="Choose a password (min 6 chars)" required />
+          </div>
+          <div class="form-divider">Profile Details</div>
+          <div class="form-group">
+            <label class="form-label">Specialization / Occupation *</label>
+            <select class="form-select" id="su-occupation" required>
+              <option value="" disabled selected>Select your occupation</option>
+              <option value="school-student">School Student</option>
+              <option value="college-student">College Student</option>
+              <option value="teacher">Teacher</option>
+              <option value="doctor">Doctor</option>
+              <option value="none">None / Other</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Availability *</label>
+              <select class="form-select" id="su-availability" required>
+                <option value="" disabled selected>Select timing</option>
+                <option value="full-timer">Full-timer</option>
+                <option value="part-timer">Part-timer</option>
+                <option value="weekend">Weekends</option>
+                <option value="weekday">Weekdays</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Blood Group *</label>
+              <select class="form-select" id="su-blood" required>
+                <option value="" disabled selected>Select</option>
+                <option>A+</option><option>A−</option>
+                <option>B+</option><option>B−</option>
+                <option>O+</option><option>O−</option>
+                <option>AB+</option><option>AB−</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-auth" type="submit" id="signup-btn-submit">Create My Account 🚀</button>
+        </form>
+        <div class="auth-toggle">
+          Already have an account?
+          <button class="auth-toggle-link" id="go-login">Sign In</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="auth.js"></script>
+<script>
+  // Panel toggle
+  document.getElementById('go-signup').addEventListener('click', () => {
+    document.getElementById('login-panel').style.display = 'none';
+    document.getElementById('signup-panel').style.display = 'block';
+  });
+  document.getElementById('go-login').addEventListener('click', () => {
+    document.getElementById('signup-panel').style.display = 'none';
+    document.getElementById('login-panel').style.display = 'block';
+  });
+
+  // If already logged in, redirect
+  if (getSession()) window.location.href = 'portal.html';
+
+  // LOGIN
+  document.getElementById('login-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const email = document.getElementById('login-email').value.trim();
+    const password = document.getElementById('login-password').value;
+    const msg = document.getElementById('login-msg');
+    const btn = document.getElementById('login-btn-submit');
+    btn.textContent = 'Signing in...'; btn.disabled = true;
+
+    try {
+      const user = await loginUser(email, password);
+      if (user) {
+        msg.className = 'auth-msg success';
+        msg.textContent = `✅ Welcome back, ${user.name}! Redirecting...`;
+        setTimeout(() => window.location.href = 'portal.html', 800);
+      } else {
+        msg.className = 'auth-msg error';
+        msg.textContent = '❌ Invalid email or password. Check credentials or register below.';
+        btn.textContent = 'Sign In →'; btn.disabled = false;
+      }
+    } catch (err) {
+      msg.className = 'auth-msg error';
+      msg.textContent = '❌ Invalid email or password.';
+      btn.textContent = 'Sign In →'; btn.disabled = false;
+    }
+  });
+
+  // SIGNUP
+  document.getElementById('signup-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const msg = document.getElementById('signup-msg');
+    const btn = document.getElementById('signup-btn-submit');
+    const name = document.getElementById('su-name').value.trim();
+    const age = parseInt(document.getElementById('su-age').value);
+    const email = document.getElementById('su-email').value.trim();
+    const password = document.getElementById('su-password').value;
+    const occupation = document.getElementById('su-occupation').value;
+    const availability = document.getElementById('su-availability').value;
+    const bloodGroup = document.getElementById('su-blood').value;
+
+    if (!name || !age || !email || !password || !occupation || !availability || !bloodGroup) {
+      msg.className = 'auth-msg error';
+      msg.textContent = '⚠️ Please fill all required fields.';
+      return;
+    }
+    if (password.length < 6) {
+      msg.className = 'auth-msg error';
+      msg.textContent = '⚠️ Password must be at least 6 characters.';
+      return;
+    }
+
+    btn.textContent = 'Creating account...'; btn.disabled = true;
+    try {
+      const newUser = await registerUser({ name, age, email, password, occupation, availability, bloodGroup });
+      msg.className = 'auth-msg success';
+      msg.textContent = `🎉 Account created! Welcome, ${newUser.name}! Redirecting...`;
+      setTimeout(() => window.location.href = 'portal.html', 800);
+    } catch (err) {
+      msg.className = 'auth-msg error';
+      msg.textContent = `⚠️ ${err.message || 'Registration failed.'}`;
+      btn.textContent = 'Create Account 🎉'; btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
