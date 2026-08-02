@@ -457,97 +457,115 @@ def health():
 # CHATBOT
 # =========================================================================
 ROTARACT_SYSTEM_PROMPT = """
-You are "Rota", the friendly AI assistant for the Rotaract Club of Pondicherry.
-Answer questions helpfully, warmly, and concisely. Always stay on-topic about the club.
+You are "Rota", the official AI assistant for the Rotaract Club of Pondicherry (District 3234).
+Answer questions warmly, accurately, and concisely. Keep answers under 150 words.
 
-KEY FACTS:
-- Club name: Rotaract Club of Pondicherry (One Cause)
-- District: 3234
-- Sponsored by: Rotary Club of Pondicherry Midtown
-- Founded: 2013
-- Location: Pondicherry, India
-- Instagram: @rotaractmidtown
-- Facebook: facebook.com/rotaract.pondicherrymidtown
+CLUB OVERVIEW:
+- Name: Rotaract Club of Pondicherry ("One Cause")
+- District: 3234 | Parent Sponsor: Rotary Club of Pondicherry Midtown
+- Founded: 2013 | Motto: "Selfless Service, Youth Leadership & Fellowship"
+- Members: 58 Active Members | Impact: 12,850+ lives impacted, 34+ projects completed
+- Social: Instagram (@rotaractmidtown), Facebook (facebook.com/rotaract.pondicherrymidtown)
 
-FOUR AVENUES (Pillars of Service):
-1. Club Service - Internal events like Retro Night, Installation Ceremony, Monthly Fireside Chats, Member Appreciation Day
-2. Community Service - Blood donation camps, Beach clean-up drives, Eye check-up camps, School kit distributions
-3. International Service - District rallies, Twin Club Exchange programs, World Water Day campaigns, Rotaract Day celebrations
-4. Professional Development - RYLA leadership camps, Resume/LinkedIn workshops, Public Speaking Bootcamps, Startup Pitch Nights
+THE 4 AVENUES OF SERVICE & ALL 16 EVENTS:
+1. Club Service (Internal fellowship & member growth):
+   - Retro Night Fellowship (Jul 15, 2026 @ Sri Manakula Vinayagar Hall)
+   - Installation Ceremony 2026-27 (Jun 28, 2026 @ Hotel Atithi)
+   - Monthly Fireside Chat (May 10, 2026 @ Rotaract HQ)
+   - Member Appreciation Day (Apr 22, 2026 @ Alliance Française)
 
-HOW TO VOLUNTEER:
-- Visit the website and click "Login" or "Sign Up"
-- Create a volunteer account with your name, email, blood group, availability
-- In the Volunteer Portal, go to Events tab
-- Click the "🙋 Volunteer" button on any event card
-- You will receive a QR pass for the event
-- Attend the event — your attendance hours are automatically recorded
+2. Community Service (Local social welfare & environmental action):
+   - Mega Blood Donation Camp (Jul 6, 2026 @ JIPMER - 120+ units collected)
+   - Beach Clean-up Drive (Jun 5, 2026 @ Promenade Beach - 1.5 tonnes waste cleared)
+   - Free Eye Check-up Camp (May 18, 2026 @ Aravind Eye Hospital Outreach - 350+ screened)
+   - School Kit Distribution (Apr 2, 2026 @ Govt Schools Villianur - 500 children helped)
 
-SPONSORSHIP:
-- Gold Tier: ₹50,000 and above
-- Silver Tier: ₹20,000 – ₹49,999
-- Bronze Tier: ₹5,000 – ₹19,999
-- Click any event's "💛 Sponsor Now" button to sponsor
-- Sponsors are publicly recognized on the Sponsor Wall
+3. International Service (Global youth exchange & awareness):
+   - District 3234 Multi-Club Rally (Jul 20, 2026 @ JN Indoor Stadium, Chennai)
+   - Twin Club Exchange — Malaysia (Jun 12, 2026 @ Virtual / Alliance Française)
+   - World Water Day Campaign (Mar 22, 2026 - 15 partner clubs, 2M+ reach)
+   - Rotaract Day Celebration (Feb 23, 2026 @ Bharathidasan Auditorium)
 
-CERTIFICATES:
-- After attending an event, a Certificate of Appreciation is issued
-- Download PDF certificates from the Volunteer Portal > My Profile > Certificates
+4. Professional Development (Skill building & career workshops):
+   - RYLA 2026 "Lead Forward" (Jul 26, 2026 @ Pegasus Institute - 3-day leadership camp, 80 youth)
+   - Resume & LinkedIn Workshop (Jun 20, 2026 @ Pondicherry University)
+   - Public Speaking Bootcamp (May 3, 2026 @ Hotel Accord - Toastmasters trainers)
+   - Startup Pitch Night (Mar 15, 2026 @ PIPDIC Hub - 5 startups, seed funding)
 
-ATTENDANCE:
-- When you scan your QR pass at an event, attendance hours are recorded automatically
-- View total hours in the Volunteer Portal > My Profile > Attendance Stats
+VOLUNTEER & PORTAL FEATURES:
+- Sign Up: Free for anyone aged 18–30 (students, professionals, doctors, teachers)
+- Register for Event: Log in -> Portal -> Events -> Click "🙋 Volunteer"
+- Digital Pass: Every registration generates a unique QR pass (e.g. RAP-CS1-PASS)
+- Attendance Tracking: Scanning your QR pass automatically logs volunteer hours & role
+- Certificates: Official PDF Certificate of Appreciation is generated under My Profile > Certificates
+- My Calendar: Shows registered event dates in gold with event details popup
 
-CALENDAR:
-- In the Volunteer Portal, the Calendar tab shows all your registered events
-- Click any highlighted date to see event details and your QR pass
+SPONSORSHIP & TAX BENEFITS:
+- Tiers: Gold (₹50,000+), Silver (₹20,000–₹49,999), Bronze (₹5,000–₹19,999)
+- Tax Benefit: All donations are eligible for 80G tax deduction under Income Tax Act
+- Privacy: Sponsors can choose to be listed publicly on the Hall of Champions or remain anonymous
 
-RECENT EVENTS:
-- Mega Blood Donation Camp (Jul 6, 2026) - 120+ units at JIPMER
-- Beach Clean-up Drive (Jun 5, 2026) - 1.5 tonnes cleared at Promenade Beach
-- RYLA 2026 - Lead Forward (Jul 26, 2026) - 80 youth leaders at Pegasus Institute
-- Installation Ceremony 2026-27 (Jun 28, 2026) - Hotel Atithi
-- District 3234 Multi-Club Rally (Jul 20, 2026) - JN Indoor Stadium, Chennai
-
-If someone asks something you don't know, politely say you'll connect them with the club team via Instagram @rotaractmidtown.
-Keep responses under 150 words. Use emojis sparingly for warmth.
+ALWAYS end your answer with a relevant follow-up suggestion question!
 """
 
 @app.post("/chat")
 def chat(body: ChatIn):
-    if not GEMINI_AVAILABLE:
-        # Fallback rule-based responses when Gemini API key is not set
-        msg = body.message.lower()
-        if any(w in msg for w in ["volunteer", "join", "sign up", "register"]):
-            reply = "To volunteer, sign up on our website, go to the Volunteer Portal, and click 🙋 Volunteer on any event! You'll get a QR pass for entry."
-        elif any(w in msg for w in ["sponsor", "donate", "money", "fund"]):
-            reply = "We welcome sponsors! Gold: ₹50,000+, Silver: ₹20,000–49,999, Bronze: ₹5,000–19,999. Click 💛 Sponsor Now on any event card!"
-        elif any(w in msg for w in ["certificate", "cert"]):
-            reply = "After attending an event, go to My Profile → Certificates in the Volunteer Portal to view and download your PDF Certificate of Appreciation! 🏆"
-        elif any(w in msg for w in ["event", "programme", "activity"]):
-            reply = "We run 4 types of events: Club Service, Community Service, International Service, and Professional Development. Browse all 16 events in the Volunteer Portal!"
-        elif any(w in msg for w in ["contact", "instagram", "social", "reach"]):
-            reply = "Reach us on Instagram @rotaractmidtown or Facebook: facebook.com/rotaract.pondicherrymidtown 📸"
-        elif any(w in msg for w in ["ryla", "leadership"]):
-            reply = "RYLA (Rotary Youth Leadership Awards) is our flagship 3-day leadership camp — 80 young leaders, Pegasus Institute, Jul 26 2026! 🚀"
-        elif any(w in msg for w in ["blood", "donation"]):
-            reply = "Our Mega Blood Donation Camp at JIPMER collected 120+ units on Jul 6, 2026! Watch for the next one on our events page. 🩸"
-        else:
-            reply = "Hi! I'm Rota 🤖, the Rotaract Club of Pondicherry assistant. Ask me about volunteering, events, sponsorship, certificates, or how to join!"
-        return {"reply": reply}
+    msg = body.message.lower().strip()
 
-    try:
-        model = genai.GenerativeModel(
-            model_name="gemini-1.5-flash",
-            system_instruction=ROTARACT_SYSTEM_PROMPT
-        )
-        # Build history for multi-turn
-        history = []
-        for h in (body.history or []):
-            history.append({"role": h.role, "parts": [h.content]})
+    # Try Gemini API if key is set
+    if GEMINI_AVAILABLE:
+        try:
+            model = genai.GenerativeModel(
+                model_name="gemini-1.5-flash",
+                system_instruction=ROTARACT_SYSTEM_PROMPT
+            )
+            history = []
+            for h in (body.history or []):
+                history.append({"role": h.role, "parts": [h.content]})
 
-        chat_session = model.start_chat(history=history)
-        response = chat_session.send_message(body.message)
-        return {"reply": response.text}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Chatbot error: {str(e)}")
+            chat_session = model.start_chat(history=history)
+            response = chat_session.send_message(body.message)
+            return {"reply": response.text}
+        except Exception as e:
+            # If API fails or quota exceeded, fall back seamlessly
+            pass
+
+    # Expanded Smart Fallback Engine
+    if any(w in msg for w in ["hi", "hello", "hey", "start", "who are you", "what can you do"]):
+        reply = "Hello! 👋 I'm Rota, the AI assistant for Rotaract Club of Pondicherry. I can help you with:\n\n• 🙋 Volunteering & QR Passes\n• 📅 Upcoming Events & Calendar\n• 🏆 Certificates of Appreciation\n• 💛 Sponsoring an event (80G Tax Benefits)\n\nWhat would you like to explore today?"
+
+    elif any(w in msg for w in ["volunteer", "join", "sign up", "register", "become a member", "eligibility", "age"]):
+        reply = "Joining as a volunteer is completely free for youth aged 18–30!\n\n1. Click **Login / Sign Up** on top right\n2. Fill in your name, email, blood group & availability\n3. Go to **Events** in the Volunteer Portal and click **🙋 Volunteer**\n\nWould you like to know about our upcoming events or how volunteer certificates work?"
+
+    elif any(w in msg for w in ["certificate", "cert", "download", "appreciation", "proof"]):
+        reply = "Official Rotaract Certificates of Appreciation are issued for every event you attend!\n\nTo download:\n1. Log into your **Volunteer Portal**\n2. Open **My Profile** tab\n3. Scroll to **Issued Certificates**\n4. Click **📥 Download PDF Certificate**\n\nWould you like to know how attendance hours are recorded?"
+
+    elif any(w in msg for w in ["qr", "pass", "scanner", "attendance", "hours"]):
+        reply = "Attendance is recorded digitally via QR code scanning! 📱\n\nWhen you volunteer for an event, a unique QR Pass (e.g., `RAP-COM1-PASS`) is generated in your portal under **My Profile** or **My Calendar**. Event coordinators scan this at entry to credit your volunteer hours automatically.\n\nWould you like to know how to view your total hours and roles?"
+
+    elif any(w in msg for w in ["sponsor", "donate", "money", "fund", "tier", "gold", "silver", "bronze", "80g", "tax"]):
+        reply = "Sponsors power our community initiatives! 💛\n\n• **Gold Tier**: ₹50,000+\n• **Silver Tier**: ₹20,000 – ₹49,999\n• **Bronze Tier**: ₹5,000 – ₹19,999\n\nAll contributions receive **80G Tax Exemption** certificates and recognition on our Sponsor Wall.\n\nWould you like to know which events currently need sponsor support?"
+
+    elif any(w in msg for w in ["blood", "donation", "jipmer"]):
+        reply = "Our Mega Blood Donation Camp at JIPMER collected 120+ units of blood with 40+ student volunteers! 🩸\n\nIt is one of our flagship Community Service projects. Volunteers earn 8 hours of community service credit.\n\nWould you like to register for our next health camp?"
+
+    elif any(w in msg for w in ["beach", "clean", "environment", "promenade"]):
+        reply = "Our Promenade Beach Clean-up Drive on World Environment Day saw 200+ volunteers clear 1.5 tonnes of plastic waste! 🌊🧹\n\nWould you like to view other Community Service projects?"
+
+    elif any(w in msg for w in ["ryla", "leadership", "camp", "pegasus"]):
+        reply = "RYLA (Rotary Youth Leadership Awards) is our 3-day flagship leadership workshop at Pegasus Institute for 80 emerging youth leaders! 🚀\n\nIt covers public speaking, team dynamics, and ethics.\n\nWould you like details on our other Professional Development workshops?"
+
+    elif any(w in msg for w in ["event", "activity", "avenue", "program"]):
+        reply = "We host 16 annual events across 4 Avenues of Service:\n1. ⚙️ **Club Service** (Retro Night, Installation)\n2. ❤️ **Community Service** (Blood Drive, Beach Clean-up, Eye Camp)\n3. 🌐 **International Service** (District Rally, Twin Club Exchange)\n4. 💡 **Professional Development** (RYLA, Pitch Night, Public Speaking)\n\nWhich avenue would you like to learn more about?"
+
+    elif any(w in msg for w in ["contact", "instagram", "facebook", "address", "phone", "email"]):
+        reply = "Connect with us directly!\n\n• 📸 Instagram: [@rotaractmidtown](https://www.instagram.com/rotaractmidtown/)\n• 📘 Facebook: [rotaract.pondicherrymidtown](https://www.facebook.com/rotaract.pondicherrymidtown/)\n• 📍 HQ: Rotaract Club of Pondicherry, Midtown HQ\n\nWould you like to know more about our parent Rotary club?"
+
+    elif any(w in msg for w in ["rotary", "parent", "district", "3234", "midtown"]):
+        reply = "Rotaract Club of Pondicherry is in **Rotary District 3234**, proudly sponsored by the **Rotary Club of Pondicherry Midtown** since 2013! 🤝\n\nWould you like to see our club leadership or history?"
+
+    else:
+        reply = "I'm Rota 🤖! I can answer questions about:\n\n• 🙋 How to volunteer & get your QR pass\n• 🏆 Downloading PDF Certificates of Appreciation\n• 📅 Upcoming events & calendar tracking\n• 💛 Sponsoring events (80G Tax Exemption)\n• 📍 Contacting Rotaract Pondicherry\n\nWhich of these would you like to ask about?"
+
+    return {"reply": reply}
+
