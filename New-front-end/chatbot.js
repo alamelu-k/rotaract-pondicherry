@@ -2,9 +2,17 @@
 // CHATBOT.JS — "Rota" AI Assistant for Rotaract Pondicherry
 // ============================================================
 
-const API_URL = (typeof window !== 'undefined' && window.ROTARACT_API_URL) || 'http://127.0.0.1:8000';
-
 (function () {
+  // ---- Resolve API Base URL safely without redeclaring global const ----
+  const getApiUrl = () => {
+    if (typeof API_URL !== 'undefined' && API_URL) return API_URL;
+    if (typeof window !== 'undefined' && window.ROTARACT_API_URL) return window.ROTARACT_API_URL;
+    if (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+      return 'http://127.0.0.1:8000';
+    }
+    return 'https://trustworthy-miracle-production.up.railway.app';
+  };
+
   // ---- State ----
   let isOpen = false;
   let isTyping = false;
@@ -12,6 +20,8 @@ const API_URL = (typeof window !== 'undefined' && window.ROTARACT_API_URL) || 'h
 
   // ---- Build DOM ----
   function buildChatbot() {
+    if (document.getElementById('rota-chatbot-root')) return;
+
     const wrapper = document.createElement('div');
     wrapper.id = 'rota-chatbot-root';
     wrapper.innerHTML = `
@@ -160,7 +170,8 @@ const API_URL = (typeof window !== 'undefined' && window.ROTARACT_API_URL) || 'h
     showTyping();
 
     try {
-      const res = await fetch(`${API_URL}/chat`, {
+      const baseUrl = getApiUrl();
+      const res = await fetch(`${baseUrl}/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -200,23 +211,31 @@ const API_URL = (typeof window !== 'undefined' && window.ROTARACT_API_URL) || 'h
     }, 100);
 
     // Toggle open/close
-    document.getElementById('rota-bubble').addEventListener('click', () => setWindowOpen(!isOpen));
-    document.getElementById('rota-close').addEventListener('click', () => setWindowOpen(false));
+    const bubble = document.getElementById('rota-bubble');
+    if (bubble) bubble.addEventListener('click', () => setWindowOpen(!isOpen));
+
+    const closeBtn = document.getElementById('rota-close');
+    if (closeBtn) closeBtn.addEventListener('click', () => setWindowOpen(false));
 
     // Send on button click
-    document.getElementById('rota-send').addEventListener('click', () => {
-      const input = document.getElementById('rota-input');
-      if (input) sendMessage(input.value);
-    });
-
-    // Send on Enter
-    document.getElementById('rota-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
+    const sendBtn = document.getElementById('rota-send');
+    if (sendBtn) {
+      sendBtn.addEventListener('click', () => {
         const input = document.getElementById('rota-input');
         if (input) sendMessage(input.value);
-      }
-    });
+      });
+    }
+
+    // Send on Enter
+    const inputField = document.getElementById('rota-input');
+    if (inputField) {
+      inputField.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          sendMessage(inputField.value);
+        }
+      });
+    }
 
     // Quick chips
     document.querySelectorAll('.rota-chip').forEach(chip => {
