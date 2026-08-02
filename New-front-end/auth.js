@@ -2,7 +2,7 @@
 // AUTH.JS — API-backed authentication & session manager
 // ============================================================
 
-const API_URL = 'http://localhost:8000';
+const API_URL = 'https://trustworthy-miracle-production.up.railway.app';
 
 function normalizeUser(u) {
   if (!u) return null;
